@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module BowlingObject
   class Roll
     STRIKE_MARK = 'X'
@@ -17,5 +19,5 @@ module BowlingObject
     def strike?
       @mark == STRIKE_MARK
     end
-  end 
+  end
 end

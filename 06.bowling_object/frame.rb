@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require_relative './roll'
 
 module BowlingObject
@@ -31,6 +33,5 @@ module BowlingObject
     def spare?
       (roll_count == 2) && (first_roll_pin_count + second_roll_pin_count == MAX_PIN_COUNT)
     end
-  end 
+  end
 end
-

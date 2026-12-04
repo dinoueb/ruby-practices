@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require_relative './roll'
 require_relative './frame'
 
@@ -10,23 +12,22 @@ module BowlingObject
     end
 
     def self.build(shot_mark_string)
-      rolls = shot_mark_string.split(",").map { |roll_mark| Roll.new(roll_mark) }
-      
+      rolls = shot_mark_string.split(',').map { |roll_mark| Roll.new(roll_mark) }
+
       roll_index = 0
       frames = Array.new(FRAME_COUNT) do |frame_index|
-        if frame_index == FRAME_COUNT - 1
-          next Frame.new(rolls[roll_index..])
-        end
+        next Frame.new(rolls[roll_index..]) if frame_index == FRAME_COUNT - 1
 
+        frame = nil
         if rolls[roll_index].strike?
           frame = Frame.new([rolls[roll_index]])
           roll_index += 1
-          frame
         else
           frame = Frame.new(rolls[roll_index, 2])
           roll_index += 2
-          frame
         end
+
+        frame
       end
 
       Game.new(frames)
@@ -34,9 +35,7 @@ module BowlingObject
 
     def total_score
       @frames.each_with_index.sum do |frame, index|
-        if index == @frames.length - 1
-          next frame.pin_count
-        end
+        next frame.pin_count if index == @frames.length - 1
 
         if frame.strike?
           frame.pin_count + calc_strike_bonus(@frames, index)
