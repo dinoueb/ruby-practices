@@ -9,11 +9,7 @@ module BowlingObject
     end
 
     def pin_count
-      if @mark == STRIKE_MARK
-        10
-      else
-        @mark.to_i
-      end
+      @mark == STRIKE_MARK ? 10 : @mark.to_i
     end
 
     def strike?
