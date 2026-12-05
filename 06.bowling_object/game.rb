@@ -11,8 +11,8 @@ module BowlingObject
       @frames = frames
     end
 
-    def self.build(shot_mark_string)
-      rolls = shot_mark_string.split(',').map { |roll_mark| Roll.new(roll_mark) }
+    def self.build(roll_mark_csv)
+      rolls = roll_mark_csv.split(',').map { |roll_mark| Roll.new(roll_mark) }
 
       roll_index = 0
       frames = Array.new(FRAME_COUNT) do |frame_index|
