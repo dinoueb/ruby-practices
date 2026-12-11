@@ -27,11 +27,11 @@ module BowlingObject
     end
 
     def strike?
-      roll_count == 1
+      @rolls[0].strike?
     end
 
     def spare?
-      (roll_count == 2) && (first_roll_pin_count + second_roll_pin_count == MAX_PIN_COUNT)
+      !strike? && (first_roll_pin_count + second_roll_pin_count == MAX_PIN_COUNT)
     end
   end
 end
