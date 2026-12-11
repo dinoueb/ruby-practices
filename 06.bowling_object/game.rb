@@ -50,7 +50,7 @@ module BowlingObject
     private
 
     def calc_strike_bonus(frames, index)
-      if frames[index + 1].roll_count == 1
+      if frames[index + 1].strike? && (index + 1 != frames.length - 1)
         frames[index + 1].pin_count + frames[index + 2].first_roll_pin_count
       else
         frames[index + 1].first_roll_pin_count + frames[index + 1].second_roll_pin_count
