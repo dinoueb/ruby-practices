@@ -31,7 +31,7 @@ class FileStatus
   end
 
   def permission
-    parse_permission(status.mode)
+    parse_mode(status.mode)
   end
 
   def link_count
@@ -72,15 +72,15 @@ class FileStatus
     File.lstat(@path)
   end
 
-  def parse_permission(file_mode)
-    owner = parse_permission_triplets(file_mode[6..8], file_mode[11], 's')
-    group = parse_permission_triplets(file_mode[3..5], file_mode[10], 's')
-    other = parse_permission_triplets(file_mode[0..2], file_mode[9], 't')
+  def parse_mode(file_mode)
+    owner = parse_mode_triplets(file_mode[6..8], file_mode[11], 's')
+    group = parse_mode_triplets(file_mode[3..5], file_mode[10], 's')
+    other = parse_mode_triplets(file_mode[0..2], file_mode[9], 't')
 
     owner + group + other
   end
 
-  def parse_permission_triplets(triplets, special, special_symbol)
+  def parse_mode_triplets(triplets, special, special_symbol)
     r = triplets[2] == 1 ? 'r' : '-'
     w = triplets[1] == 1 ? 'w' : '-'
     has_special = special == 1
