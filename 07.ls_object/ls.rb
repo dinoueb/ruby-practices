@@ -12,7 +12,7 @@ OPTIONS = {
 
 def main
   options = parse_params
-  format_options = options.slice(OPTIONS['-a'], OPTIONS['-r'])
+  format_options = options.slice(:all, :reverse)
   file_list = FileList.build
 
   if options[:long_format]
