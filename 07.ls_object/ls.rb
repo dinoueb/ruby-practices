@@ -42,7 +42,7 @@ def list_file_statuses(directory_path, options)
     FileStatus.new(file_path)
   end
 
-  sorted_file_statuses = file_statuses.sort_by(&:name)
+  sorted_file_statuses = file_statuses.sort { |a, b| a.name.upcase <=> b.name.upcase }
   filtered_file_statuses = options[:all] ? sorted_file_statuses : sorted_file_statuses.reject(&:hidden_file?)
   options[:reverse] ? filtered_file_statuses.reverse : filtered_file_statuses
 end
