@@ -2,7 +2,8 @@
 # frozen_string_literal: true
 
 require 'optparse'
-require_relative './file_list'
+require_relative './short_format'
+require_relative './long_format'
 
 OPTIONS = {
   '-a' => :all,
@@ -13,12 +14,11 @@ OPTIONS = {
 def main
   options = parse_params
   file_statuses = list_file_statuses(Dir.pwd, options)
-  file_list = FileList.new(file_statuses)
 
   if options[:long_format]
-    puts file_list.format_long
+    puts LongFormat.format(file_statuses)
   else
-    file_list_string = file_list.format_short
+    file_list_string = ShortFormat.format(file_statuses)
     puts file_list_string if !file_list_string.empty?
   end
 end
