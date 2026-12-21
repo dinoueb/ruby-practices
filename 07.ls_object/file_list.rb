@@ -13,15 +13,6 @@ class FileList
     @file_statuses = file_statuses.sort_by(&:name)
   end
 
-  def self.build(directory_path = Dir.pwd)
-    file_statuses = Dir.entries(directory_path).map do |file_name|
-      file_path = File.join(directory_path, file_name)
-      FileStatus.new(file_path)
-    end
-
-    FileList.new(file_statuses)
-  end
-
   def format_long(options)
     processed_file_statuses = process_file_statuses(options)
 

@@ -13,7 +13,9 @@ OPTIONS = {
 def main
   options = parse_params
   format_options = options.slice(:all, :reverse)
-  file_list = FileList.build
+
+  file_statuses = list_file_statuses(Dir.pwd)
+  file_list = FileList.new(file_statuses)
 
   if options[:long_format]
     puts file_list.format_long(format_options)
@@ -33,6 +35,13 @@ def parse_params
 
   option_parser.parse(ARGV)
   options
+end
+
+def list_file_statuses(directory_path)
+  Dir.entries(directory_path).map do |file_name|
+    file_path = File.join(directory_path, file_name)
+    FileStatus.new(file_path)
+  end
 end
 
 main
