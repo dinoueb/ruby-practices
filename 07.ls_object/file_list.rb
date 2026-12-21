@@ -10,30 +10,41 @@ class FileList
   SHORT_FORMAT_MAX_COLUMN_COUNT = 3
 
   def initialize(file_statuses)
-    @file_statuses = file_statuses.sort_by(&:name)
+    @file_statuses = file_statuses
   end
 
-  def format_long(options)
-    processed_file_statuses = process_file_statuses(options)
-
-    header = format_long_header(processed_file_statuses)
-    body = format_long_body(processed_file_statuses)
+  def format_long
+    header = format_long_header(@file_statuses)
+    body = format_long_body(@file_statuses)
 
     "#{header}\n#{body}"
   end
 
-  def format_short(options)
-    processed_file_statuses = process_file_statuses(options)
+  def format_short
+    return '' if @file_statuses.empty?
 
-    format_short_body(processed_file_statuses)
+    column_width = calc_short_format_width(@file_statuses)
+    max_row_count = @file_statuses.length.ceildiv(SHORT_FORMAT_MAX_COLUMN_COUNT)
+
+    rows = max_row_count.times.map do |row_number|
+      columns = SHORT_FORMAT_MAX_COLUMN_COUNT.times.map do |column_number|
+        index = row_number + max_row_count * column_number
+        next if index >= @file_statuses.length
+
+        if column_number != SHORT_FORMAT_MAX_COLUMN_COUNT - 1
+          @file_statuses[index].name.ljust(column_width)
+        else
+          @file_statuses[index].name
+        end
+      end
+
+      columns.join
+    end
+
+    rows.join("\n")
   end
 
   private
-
-  def process_file_statuses(options)
-    filtered_file_statuses = options[:all] ? @file_statuses : @file_statuses.reject(&:hidden_file?)
-    options[:reverse] ? filtered_file_statuses.reverse : filtered_file_statuses
-  end
 
   def format_long_header(file_statuses)
     "total #{file_statuses.sum(&:block_count)}"
@@ -82,30 +93,6 @@ class FileList
 
   def format_long_linked_path(file_status)
     file_status.symbolic_link? ? " -> #{file_status.linked_path}" : ''
-  end
-
-  def format_short_body(file_statuses)
-    return '' if file_statuses.empty?
-
-    column_width = calc_short_format_width(file_statuses)
-    max_row_count = file_statuses.length.ceildiv(SHORT_FORMAT_MAX_COLUMN_COUNT)
-
-    rows = max_row_count.times.map do |row_number|
-      columns = SHORT_FORMAT_MAX_COLUMN_COUNT.times.map do |column_number|
-        index = row_number + max_row_count * column_number
-        next if index >= file_statuses.length
-
-        if column_number != SHORT_FORMAT_MAX_COLUMN_COUNT - 1
-          file_statuses[index].name.ljust(column_width)
-        else
-          file_statuses[index].name
-        end
-      end
-
-      columns.join
-    end
-
-    rows.join("\n")
   end
 
   def calc_short_format_width(file_statuses)

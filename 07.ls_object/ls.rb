@@ -12,15 +12,13 @@ OPTIONS = {
 
 def main
   options = parse_params
-  format_options = options.slice(:all, :reverse)
-
-  file_statuses = list_file_statuses(Dir.pwd)
+  file_statuses = list_file_statuses(Dir.pwd, options)
   file_list = FileList.new(file_statuses)
 
   if options[:long_format]
-    puts file_list.format_long(format_options)
+    puts file_list.format_long
   else
-    file_list_string = file_list.format_short(format_options)
+    file_list_string = file_list.format_short
     puts file_list_string if !file_list_string.empty?
   end
 end
@@ -37,11 +35,15 @@ def parse_params
   options
 end
 
-def list_file_statuses(directory_path)
-  Dir.entries(directory_path).map do |file_name|
+def list_file_statuses(directory_path, options)
+  file_statuses = Dir.entries(directory_path).map do |file_name|
     file_path = File.join(directory_path, file_name)
     FileStatus.new(file_path)
   end
+
+  sorted_file_statuses = file_statuses.sort_by(&:name)
+  filtered_file_statuses = options[:all] ? sorted_file_statuses : sorted_file_statuses.reject(&:hidden_file?)
+  options[:reverse] ? filtered_file_statuses.reverse : filtered_file_statuses
 end
 
 main
