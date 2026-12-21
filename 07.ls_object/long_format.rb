@@ -12,7 +12,7 @@ class LongFormat
       header = "total #{file_statuses.sum(&:block_count)}"
       body = format_body(file_statuses)
 
-      "#{header}\n#{body}"
+      [header, *body]
     end
 
     private
@@ -23,7 +23,7 @@ class LongFormat
       six_month_ago = Time.now - HALF_YEAR_SECOND
       widths = calc_format_widths(file_statuses)
 
-      rows = file_statuses.map do |file_status|
+      file_statuses.map do |file_status|
         modification_time_format = file_status.modification_time < six_month_ago ? '%_m %e  %Y' : '%_m %e %R'
         formated_linked_path = file_status.symbolic_link? ? " -> #{file_status.linked_path}" : ''
 
@@ -39,8 +39,6 @@ class LongFormat
 
         columns.join(' ')
       end
-
-      rows.join("\n")
     end
 
     def calc_format_widths(file_statuses)

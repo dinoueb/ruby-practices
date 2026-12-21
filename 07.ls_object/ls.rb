@@ -15,13 +15,13 @@ def main
   options = parse_params
   file_statuses = list_file_statuses(Dir.pwd, options)
 
-  formated_files_status = if options[:long_format]
+  formated_file_statuses = if options[:long_format]
                             LongFormat.format(file_statuses)
                           else
                             ShortFormat.format(file_statuses)
                           end
 
-  puts formated_files_status if !formated_files_status.empty?
+  puts formated_file_statuses.join("\n") if !formated_file_statuses.empty?
 end
 
 def parse_params
