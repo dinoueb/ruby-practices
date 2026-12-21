@@ -16,6 +16,7 @@ class FileStatus
 
   def initialize(path)
     @path = path
+    @status = File.lstat(path)
   end
 
   def name
@@ -23,35 +24,35 @@ class FileStatus
   end
 
   def block_count
-    status.blocks
+    @status.blocks
   end
 
   def entry_type
-    TYPES[status.ftype]
+    TYPES[@status.ftype]
   end
 
   def permission
-    parse_mode(status.mode)
+    parse_mode(@status.mode)
   end
 
   def link_count
-    status.nlink
+    @status.nlink
   end
 
   def owner_name
-    Etc.getpwuid(status.uid).name
+    Etc.getpwuid(@status.uid).name
   end
 
   def group_name
-    Etc.getgrgid(status.gid).name
+    Etc.getgrgid(@status.gid).name
   end
 
   def bytes
-    status.size
+    @status.size
   end
 
   def modification_time
-    status.mtime
+    @status.mtime
   end
 
   def linked_path
@@ -67,10 +68,6 @@ class FileStatus
   end
 
   private
-
-  def status
-    File.lstat(@path)
-  end
 
   def parse_mode(file_mode)
     owner = parse_mode_triplets(file_mode[6..8], file_mode[11], 's')
