@@ -25,7 +25,7 @@ class LongFormat
 
       file_statuses.map do |file_status|
         modification_time_format = file_status.modification_time < six_month_ago ? '%_m %e  %Y' : '%_m %e %R'
-        formated_linked_path = file_status.symbolic_link? ? " -> #{file_status.linked_path}" : ''
+        formatted_linked_path = file_status.symbolic_link? ? " -> #{file_status.linked_path}" : ''
 
         columns = [
           file_status.entry_type + file_status.permission,
@@ -34,7 +34,7 @@ class LongFormat
           "#{file_status.group_name.rjust(widths[:group_name])} ",
           file_status.bytes.to_s.rjust(widths[:bytes]),
           file_status.modification_time.strftime(modification_time_format),
-          file_status.name + formated_linked_path
+          file_status.name + formatted_linked_path
         ]
 
         columns.join(' ')
