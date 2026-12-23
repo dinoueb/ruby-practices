@@ -13,7 +13,7 @@ class ShortFormat
       width = calc_format_width(file_statuses)
       max_row_count = file_statuses.length.ceildiv(MAX_COLUMN_COUNT)
 
-      max_row_count.times.map do |row_number|
+      rows = max_row_count.times.map do |row_number|
         columns = MAX_COLUMN_COUNT.times.map do |column_number|
           index = row_number + max_row_count * column_number
           next if index >= file_statuses.length
@@ -27,6 +27,8 @@ class ShortFormat
 
         columns.join
       end
+
+      rows.join("\n")
     end
 
     private
