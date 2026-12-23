@@ -2,7 +2,7 @@
 
 require_relative './file_status'
 
-class ShortFormat
+class ShortFormatter
   COLUMN_WIDTH = 8
   MAX_COLUMN_COUNT = 3
 

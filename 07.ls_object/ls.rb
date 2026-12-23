@@ -2,8 +2,8 @@
 # frozen_string_literal: true
 
 require 'optparse'
-require_relative './short_format'
-require_relative './long_format'
+require_relative './short_formatter'
+require_relative './long_formatter'
 
 OPTIONS = {
   '-a' => :all,
@@ -16,9 +16,9 @@ def main
   file_statuses = list_file_statuses(Dir.pwd, options)
 
   directory_content = if options[:long_format]
-                        LongFormat.format(file_statuses)
+                        LongFormatter.format(file_statuses)
                       else
-                        ShortFormat.format(file_statuses)
+                        ShortFormatter.format(file_statuses)
                       end
 
   puts directory_content unless directory_content.empty?

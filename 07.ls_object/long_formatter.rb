@@ -2,7 +2,7 @@
 
 require_relative './file_status'
 
-class LongFormat
+class LongFormatter
   # macOSの半年の定義は「#define	SIXMONTHS	((365 / 2) * 86400)」で、整数型なので小数切り捨てで182日
   # https://github.com/apple-oss-distributions/file_cmds/blob/main/ls/print.c
   HALF_YEAR_SECOND = 60 * 60 * 24 * 182
