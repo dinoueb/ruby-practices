@@ -34,8 +34,8 @@ class ShortFormatter
     private
 
     def calc_format_width(file_statuses)
-      max_name_width = file_statuses.map { |file_status| file_status.name.length }.max
-      max_name_width.ceildiv(COLUMN_WIDTH) * COLUMN_WIDTH
+      max_width = file_statuses.map { |file_status| file_status.name.length }.max
+      max_width.ceildiv(COLUMN_WIDTH) * COLUMN_WIDTH
     end
   end
 end
